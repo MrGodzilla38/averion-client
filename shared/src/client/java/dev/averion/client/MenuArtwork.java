@@ -10,6 +10,7 @@ import javax.imageio.ImageIO;
 final class MenuArtwork {
     static final MenuArtwork WORDMARK = new MenuArtwork("wordmark");
     static final MenuArtwork MODULES = new MenuArtwork("modules");
+    static final MenuArtwork LOGO = new MenuArtwork("logo");
 
     final int width;
     private final int[] runs;
@@ -46,14 +47,6 @@ final class MenuArtwork {
             canvas.fill(x + ((run >>> 8) & 255), row, x + (run & 255), row + 1,
                     (run & 0xFF000000) | (rgb & 0xFFFFFF));
         }
-    }
-
-    static void emblem(GuiCanvas c, int x, int y, int color) {
-        for (int i = 0; i < 9; i++) {
-            c.fill(x + 8 - i, y + i, x + 11 - i, y + i + 1, color);
-            c.fill(x + 10 + i, y + i, x + 13 + i, y + i + 1, color);
-        }
-        c.fill(x + 8, y + 9, x + 13, y + 11, color);
     }
 
     static void hudIcon(GuiCanvas c, int x, int y, int ink) {

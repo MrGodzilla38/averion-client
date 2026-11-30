@@ -103,8 +103,8 @@ final class ClickGui {
         canvas.fill(modules.left, top + 8, modules.left + 1, bottom - 8, 0x66506177);
 
         int brandWidth = navigation.contentWidth();
-        int markX = left + (modules.left - left - 21) / 2;
-        MenuArtwork.emblem(canvas, markX, top + 7, ACCENT);
+        int markX = left + (modules.left - left - MenuArtwork.LOGO.width) / 2;
+        MenuArtwork.LOGO.draw(canvas, markX, top + 3, ACCENT);
         if (brandWidth >= MenuArtwork.WORDMARK.width) {
             MenuArtwork.WORDMARK.draw(canvas, left + (modules.left - left - MenuArtwork.WORDMARK.width) / 2,
                     top + 23, WHITE);
