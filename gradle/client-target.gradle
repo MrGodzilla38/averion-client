@@ -84,7 +84,8 @@ dependencies {
     fabricModules.each { id ->
         def module = fabricApi.module(id, fabricApiVersion)
         add(usesMappings ? 'modImplementation' : 'clientImplementation', module)
-        runtimeDependencies[id] = "=${module.version}".toString()
+        // Herhangi bir yeni Fabric API sürümüyle çalışsın; kilitli sürüm yalnızca test edilen sürümdür.
+        runtimeDependencies[id] = ">=${module.version}".toString()
     }
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.13.4'
