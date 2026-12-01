@@ -104,15 +104,15 @@ final class ClickGui {
 
         int brandWidth = navigation.contentWidth();
         int markX = left + (modules.left - left - MenuArtwork.LOGO.width) / 2;
-        MenuArtwork.LOGO.draw(canvas, markX, top + 3, ACCENT);
+        MenuArtwork.LOGO.draw(canvas, markX, top + 3);
         if (brandWidth >= MenuArtwork.WORDMARK.width) {
             MenuArtwork.WORDMARK.draw(canvas, left + (modules.left - left - MenuArtwork.WORDMARK.width) / 2,
-                    top + 23, WHITE);
+                    top + 23);
         } else {
             canvas.text("AVERION", left + PADDING, top + 23, WHITE, brandWidth);
         }
         if (searchLeft - modules.left > MenuArtwork.MODULES.width + 16) {
-            MenuArtwork.MODULES.draw(canvas, modules.left + 9, top + 9, WHITE);
+            MenuArtwork.MODULES.draw(canvas, modules.left + 9, top + 9);
         } else {
             canvas.text("Mods", modules.left + 6, top + 11, WHITE, searchLeft - modules.left - 8);
         }

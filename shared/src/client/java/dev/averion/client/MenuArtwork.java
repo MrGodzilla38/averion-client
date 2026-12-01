@@ -6,7 +6,7 @@ import java.io.InputStream;
 import java.util.Arrays;
 import javax.imageio.ImageIO;
 
-/** Small alpha masks baked into horizontal runs once, shared by the native canvas adapters. */
+/** Small artwork baked into colored horizontal runs once, shared by the native canvas adapters. */
 final class MenuArtwork {
     static final MenuArtwork WORDMARK = new MenuArtwork("wordmark");
     static final MenuArtwork MODULES = new MenuArtwork("modules");
@@ -14,38 +14,43 @@ final class MenuArtwork {
 
     final int width;
     private final int[] runs;
+    private final int[] colors;
 
     private MenuArtwork(String name) {
         String path = "/assets/averion_client/gui/" + name + ".png";
         try (InputStream stream = MenuArtwork.class.getResourceAsStream(path)) {
             BufferedImage mask = ImageIO.read(stream);
             width = mask.getWidth();
-            int[] buffer = new int[width * mask.getHeight()];
+            int[] runBuffer = new int[width * mask.getHeight()];
+            int[] colorBuffer = new int[width * mask.getHeight()];
             int count = 0;
             for (int y = 0; y < mask.getHeight(); y++) {
                 int x = 0;
                 while (x < width) {
                     int start = x++;
-                    int alpha = (mask.getRGB(start, y) >>> 29) * 255 / 7;
-                    while (x < width && (mask.getRGB(x, y) >>> 29) * 255 / 7 == alpha) {
+                    int argb = mask.getRGB(start, y);
+                    while (x < width && mask.getRGB(x, y) == argb) {
                         x++;
                     }
-                    if (alpha != 0) {
-                        buffer[count++] = (alpha << 24) | (y << 16) | (start << 8) | x;
+                    if ((argb >>> 24) != 0) {
+                        runBuffer[count] = (y << 16) | (start << 8) | x;
+                        colorBuffer[count] = argb;
+                        count++;
                     }
                 }
             }
-            runs = Arrays.copyOf(buffer, count);
+            runs = Arrays.copyOf(runBuffer, count);
+            colors = Arrays.copyOf(colorBuffer, count);
         } catch (IOException ex) {
             throw new IllegalStateException(path, ex);
         }
     }
 
-    void draw(GuiCanvas canvas, int x, int y, int rgb) {
-        for (int run : runs) {
+    void draw(GuiCanvas canvas, int x, int y) {
+        for (int i = 0; i < runs.length; i++) {
+            int run = runs[i];
             int row = y + ((run >>> 16) & 255);
-            canvas.fill(x + ((run >>> 8) & 255), row, x + (run & 255), row + 1,
-                    (run & 0xFF000000) | (rgb & 0xFFFFFF));
+            canvas.fill(x + ((run >>> 8) & 255), row, x + (run & 255), row + 1, colors[i]);
         }
     }
 
